@@ -112,11 +112,24 @@ confirm on the phone, or `devel-su pkcon install-local <rpm>` - then apply
 "Media controls on Android app covers" in Patchmanager and let it restart the
 home screen. Removing or upgrading the RPM unapplies the patch first.
 
+### No effect after a system update
+
+After an update of Sailfish OS, Patchmanager may list patches as applied while
+none of them has any effect. This is a known Patchmanager bug
+([issue 521](https://github.com/sailfishos-patches/patchmanager/issues/521)),
+not one of this patch: the update can overwrite `/etc/ld.so.preload`, which
+then lacks `libpreloadpatchmanager.so`. Reinstall Patchmanager, then apply the
+patch again if needed:
+
+```sh
+devel-su pkcon install --allow-reinstall patchmanager
+```
+
 ## Known limits
 
 - Tested against Sailfish OS 5.2.0.20 (`lipstick-jolla-home-qt5`
-  1.27.18.1) and 5.2.0.22 (1.27.18.2, `SwitcherItem.qml` unchanged) with
-  Android App Support 15, with Audible and VLC.
+  1.27.18.1), 5.2.0.22 (1.27.18.2) and 5.2.0.23 (1.27.18.4), all with the
+  same `SwitcherItem.qml`, with Android App Support 15, with Audible and VLC.
 - What next does is the app's choice; it is only offered while the player
   can skip (VLC with a single file has no next).
 - Actions of an app's own beyond MPRIS - such as Audible's 30 s jumps - are

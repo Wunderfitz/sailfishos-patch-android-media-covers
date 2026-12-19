@@ -1,3 +1,6 @@
+* Sat Dec 19 2026 Sebastian Wolf <sebastian@ygriega.de> - 0.2.3-1
+- Compatible with Sailfish OS 5.2.0.23 (the patched file is unchanged there).
+
 * Mon Oct 26 2026 Sebastian Wolf <sebastian@ygriega.de> - 0.2.2-1
 - Compatible with Sailfish OS 5.2.0.22 (the patched file is unchanged there).
 

@@ -33,8 +33,8 @@ what is not obvious from the code.
 Registered in the local SDK (`~/SailfishOS/bin/sfdk device list`); keep
 addresses and keys out of this repository.
 
-- **Jolla Phone (2026)**: Sailfish OS 5.2.0.22 (since 2026-10-26, before
-  5.2.0.20), `lipstick-jolla-home-qt5` 1.27.18.2, Android App Support 15, Patchmanager 3.2.12 (Chum), Audible
+- **Jolla Phone (2026)**: Sailfish OS 5.2.0.23 (since 2026-12-19, before
+  5.2.0.22 and 5.2.0.20), `lipstick-jolla-home-qt5` 1.27.18.4, Android App Support 15, Patchmanager 3.2.12 (Chum), Audible
   installed. `sfdk device exec "Jolla Phone (2026)" -- sh -c '...'` runs as
   `defaultuser`; stdin passes through, so `... -- sh -c 'cat > /tmp/x' < file`
   copies a file over. **No root** over SSH (`devel-su` needs the owner's
@@ -107,7 +107,7 @@ addresses and keys out of this repository.
   Airy: `setAmbience` on `com.jolla.ambienced` with the `.ambience` file's URL
   (the emulator's usual one is Ruska).
 - `patch.json` `compatible` lists only the releases actually tested (now
-  5.2.0.20 and 5.2.0.22). The RPM requires `patchmanager >= 3.0`, `lipstick-jolla-home-qt5`,
+  5.2.0.20, 5.2.0.22 and 5.2.0.23). The RPM requires `patchmanager >= 3.0`, `lipstick-jolla-home-qt5`,
   `amber-qml-plugin-mpris` and `qt5-qtsvg-plugin-imageformat-svg` (the icon),
   and unapplies the patch in `%pre` (upgrade)
   and `%preun` with `/usr/sbin/patchmanager -u`.
@@ -211,6 +211,13 @@ dbus-send --session --print-reply --dest=org.mpris.MediaPlayer2.AppSupport.com.a
   `model.index`; a `Grid`'s `children` include the `Repeater` itself.
 - A binding that reads Amber's `canGoNext`/`canSeek` inside an
   `Array.filter` callback reports a binding loop; read them into locals first.
+- After a system update patches may have no effect until Patchmanager is
+  reinstalled (its issue 521; README, "No effect after a system update"). Check
+  first, readable without root: `/etc/ld.so.preload` must list
+  `libpreloadpatchmanager.so`. Uninstalling Patchmanager instead also takes
+  this RPM along, which requires it.
+- The phone has no `timeout` command; with the output filtered by `grep`, a
+  check started through it seems to print nothing.
 - The emulator has no `minimal` platform plugin: run `qmlrun` there with
   `QT_QPA_PLATFORM=wayland` (and `XDG_RUNTIME_DIR=/run/user/100000`).
 - On the phone, `qmlrun --run` with `QT_QPA_PLATFORM=wayland` (no window)
@@ -264,3 +271,12 @@ byte-identical `SwitcherItem.qml`, so the diff is the same; Amber MPRIS
 compile and the live checks pass on 5.2.0.22.
 Installed and applied on the phone by the owner, everything confirmed
 (2026-10-26): runs smoothly, works with Audible and VLC.
+
+0.2.3 (2026-12-19): compatible with 5.2.0.23, nothing else changed. The update
+brought `lipstick-jolla-home-qt5` 1.27.18.4, again with a byte-identical
+`SwitcherItem.qml`; Amber MPRIS, the apkd bridge and Patchmanager are the same
+packages as on 5.2.0.22. Built; dry run, compile and the live checks (with
+Audible open) pass on 5.2.0.23.
+Installed and applied on the phone by the owner, everything confirmed
+(2026-12-19): works with Audible and VLC as before. The owner first had to
+uninstall and reinstall Patchmanager (see Gotchas).
